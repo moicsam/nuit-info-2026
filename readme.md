@@ -7,9 +7,6 @@ musée du futur
 on suit un pinguin a travers les couloirs du temps => on voyage a travers les époques via une roulette russe
 on doit résoudre des défis cyber / web / ... pour avancer dans chaque époque
 
-on doit faire tenir le visiteur une 10 de minutes
-
-
 de 2006 a 2048
 
 
@@ -38,16 +35,6 @@ Chaos AI vs AI 2048
 a voir si on a le temps
 
 
-
-2006 truc ouvert pcq 0 sécurité
-
-2015 => crypto / simple xor
-
-2026 => on doit se faire rate limite par le site
-
-2030 => chall IA (escape)
-
-2048 => plus d'informatique les IA juste du text pour expliquer la situation
-
-
 le pinguin vieillis de plus en plus au cours de ces aventures
+
+a chaque fois on a le choix entre les aventures => roulette pour faire le choix de l'époque a laquel on va
