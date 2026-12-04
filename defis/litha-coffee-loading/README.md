@@ -61,7 +61,9 @@ React 19, TypeScript, Vite, canvas 2D pour le pixel art, Web Audio pour les sons
 
 ## Démo en ligne
 
-Lien à renseigner avant le rendu : `<URL de la démo hébergée>`.
+https://nuitinfo.nizarsaidi.fr
+
+Le site est statique et tourne dans un conteneur nginx. Sur la démo en ligne, l'époque DeepWoond (2030) utilise une simulation locale à la place d'Ollama.
 
 ## Équipe
 

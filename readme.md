@@ -46,6 +46,10 @@ Voyager à travers les époques épuise Tux : sa **barre de tasses façon Zelda*
 
 ---
 
+## Démo en ligne
+
+https://nuitinfo.nizarsaidi.fr
+
 ## Défis partenaires
 
 - [Litha Coffee Loading](defis/litha-coffee-loading/README.md) : machine à café Litha Espresso en modale de chargement, dans le jeu et en composant autonome ([`packages/litha-espresso-loading`](packages/litha-espresso-loading/README.md)).
