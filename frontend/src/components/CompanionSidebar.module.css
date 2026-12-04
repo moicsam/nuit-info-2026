@@ -1,0 +1,63 @@
+.sidebar {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  bottom: 16px;
+  width: 264px;
+  z-index: 92;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.coffeePanel {
+  background: transparent;
+  padding: 14px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.tuxPanel {
+  background: transparent;
+  padding: 12px;
+  min-height: 264px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: static;
+    left: auto;
+    right: auto;
+    top: auto;
+    bottom: auto;
+    width: 100%;
+    padding: 8px 12px 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    gap: 8px;
+  }
+
+  .coffeePanel {
+    padding: 8px 6px;
+    gap: 4px;
+    justify-content: space-between;
+  }
+
+  .tuxPanel {
+    padding: 8px 6px;
+    min-height: 0;
+  }
+}

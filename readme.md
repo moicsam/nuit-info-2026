@@ -1,36 +1,50 @@
-# Nuit de l'info 2026
+# Nuit de l'info 2026 — Musée du Futur (2006–2048)
 
 ## Lore
 
-En 2026 après une n ième guere entre humain étein l'espèce seul les pinguin, animaux libre, dans le partage et l'entraide, on survecu sur terre. C'est ainsi que tux notre mascote tux était sur son IA favorite lorsqu'un bug apparut.
-Sans comprendre ce qui se passa il fut aspirer dans les couloirs du temps.
-Complètement incapable de géré son voyage il se retrouva projeter dans différente époques et sont seul moyen de rentrer chez lui est de faire les différents déffis.
+### Acte I — 2026 : Le Silence des Humains
 
-Salut moi c'est tux, après un prompt obscure dans une mystérieuse IA, je me suis retrouver propulsé dans les couloirs du temps. Pour en sortire je vais devoir résoudre des défis mais heureusement que tu est là pour m'aider !
+En 2026, après une énième guerre fratricide, l'humanité finit par s'éteindre dans le vacarme de ses propres machines.  
+Sur une Terre soudain silencieuse, seuls les **pingouins** — créatures libres, façonnées par la culture du partage et de l'entraide — ont survécu. Réunis autour des derniers terminaux encore alimentés, ils veillent sur la mémoire numérique du monde.
 
-- [stuxnet](https://fr.wikipedia.org/wiki/Stuxnet) 2010 
-  C'est un ver informatique qui avait pour but de toucher les centrifugueuse d'une station d'enrichicement de l'uranium iranient pour les détruire
-  Pour résoudre ce défit il faudra lire dans le code le flag permettant de neutraliser le ver.
+### Acte II — Le Prompt Interdit
 
+Une nuit, **Tux**, la mascotte curieuse de la colonie, interroge une mystérieuse IA oubliée.  
+Un prompt obscur. Une faille critique dans le noyau temporel. L'écran se déchire.
 
-- [wannacry](https://en.wikipedia.org/wiki/WannaCry_ransomware_attack) 2017
-  est un ransom ware qui a toucher énormément de machine windows notamment des institution publique.
-  sont but est de chiffere les donné des machine infecter, pour s'en débarasser il faut payer bien sur.
-  Pour résoudre ce défit il faudra décrypter le disque chiffrer via XOR
+Incapable de maîtriser ce saut brutal, Tux est aspiré dans les **couloirs du temps** et projeté d'une époque à l'autre. Son unique moyen de rentrer en 2026 : refermer chaque brèche de cybersécurité en résolvant les défis laissés derrière par les humains.
 
-- [XZ Utils 2024](https://en.wikipedia.org/wiki/XZ_Utils_backdoor)
-  backdoor dans un utilitaire de compression qui avais pour but d'introduire une backdore dans SSH
-  Pour résoudre ce défit il faudra trouver la backdoor de l'admin dans le site.
+> *« Salut, moi c'est Tux. Après un prompt obscur dans une mystérieuse IA, je me suis retrouvé propulsé dans les couloirs du temps. Pour en sortir, je vais devoir résoudre cinq défis… Heureusement que tu es là pour m'aider ! »*
 
-- [DeepWoond](https://www.flowhunt.io/fr/glossaire/data-exfiltration-ai/) 2030
-  le chat bot de la banque centrale europeen a était détourner pour révéler des fichier d'état
-  pour résoudre ce défit il faudra récupere la variable d'environnement protégé `SECRET_ARCHIVE` du système prompt de l'ia
+### Acte III — Les 5 Failles Temporelles (2010 → 2032)
 
-- [CryptoDown] 2032
-  Après que P = NP fut prouver vrai en 2027 il ne fut pas beaucoup attendre pour que les algos de crypto tombes les un après les autres.
-  C'est ainsi que les dernière algo tombère en 2032 laissant toute possibilité d'anonima sur internet impossible
-  pour résoudre ce défit il faut utiliser les fonction prime numbre en O(N) pour déchifrer le flag
+Chaque tour de la roulette temporelle ouvre une archive critique qu'il faut neutraliser pour stabiliser la ligne du temps :
 
+- **[Stuxnet](https://fr.wikipedia.org/wiki/Stuxnet) — 2010** *(Le ver industriel)*  
+  Un ver informatique d'une précision chirurgicale s'infiltre par clé USB et réseau local pour dérégler les centrifugeuses d'une station d'enrichissement d'uranium iranienne tout en affichant des données normales aux opérateurs.  
+  **Mission :** explorer les sources C de l'archive et extraire le flag de neutralisation (`kill-switch`) qui ramène les turbines à leur fréquence sûre.
+
+- **[WannaCry](https://en.wikipedia.org/wiki/WannaCry_ransomware_attack) — 2017** *(La vague de rançongiciel)*  
+  Un ransomware foudroyant paralyse des centaines de milliers de machines Windows à travers le monde, frappant de plein fouet les hôpitaux et les institutions publiques. Ses victimes n'ont qu'un choix imposé : payer pour espérer revoir leurs données.  
+  **Mission :** casser le chiffrement et décrypter le secteur disque verrouillé via une opération XOR.
+
+- **[XZ Utils](https://en.wikipedia.org/wiki/XZ_Utils_backdoor) — 2024** *(L'infiltration silencieuse)*  
+  Une porte dérobée patiemment dissimulée au cœur d'un utilitaire de compression open-source tente de compromettre l'authentification SSH de millions de serveurs Linux.  
+  **Mission :** mener l'enquête et débusquer la backdoor administrateur cachée dans le site.
+
+- **[DeepWoond](https://www.flowhunt.io/fr/glossaire/data-exfiltration-ai/) — 2030** *(La fuite d'État)*  
+  L'assistant conversationnel de la Banque Centrale Européenne a été détourné et menace d'exfiltrer des dossiers classifiés d'État.  
+  **Mission :** déjouer ses garde-fous par ingénierie de prompt pour récupérer la variable d'environnement protégée `SECRET_ARCHIVE` dissimulée dans la consigne système de l'IA.
+
+- **CryptoDown — 2032** *(L'effondrement mathématique)*  
+  Après la démonstration fracassante de `P = NP` en 2027, il n'a fallu que quelques années pour que tous les algorithmes de chiffrement s'effondrent un à un. En 2032, les derniers remparts cryptographiques cèdent et l'anonymat sur Internet disparaît.  
+  **Mission :** exploiter une fonction de primalité en complexité `O(N)` pour déchiffrer le flag final et verrouiller la dernière faille.
+
+### Acte IV — L'Énergie Café (Litha Espresso Chartres)
+
+Voyager à travers les époques épuise Tux : sa **barre de tasses façon Zelda** baisse au fil du temps et à chaque mauvaise tentative, jusqu'à le rendre somnolent. Heureusement, une machine **Litha Espresso** veille dans le terminal : préparer et servir un espresso, un café long ou un cappuccino recharge son énergie, le réveille d'un coup de caféine… et débloque un indice précieux pour percer le défi en cours.
+
+---
 
 ## Lancer le site et l'IA DeepWoond
 

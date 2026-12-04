@@ -1,0 +1,253 @@
+.screen {
+  --screen-accent: #ffb000;
+  position: relative;
+  min-height: 100dvh;
+  background: #07080a;
+  color: #f4efe3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px 72px;
+  overflow: hidden;
+}
+
+.watermark {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(6rem, 23vw, 18rem);
+  line-height: 0.9;
+  color: #ffb000;
+  opacity: 0.04;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: -0.05em;
+}
+
+@media (min-width: 901px) {
+  .watermark {
+    left: 296px;
+  }
+}
+
+/* BEAT 0A: COLD OPEN TITLE CARD */
+.titleStage {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titleKicker {
+  margin-top: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #ffb000;
+  text-transform: uppercase;
+}
+
+.megaTitle {
+  margin: 12px 0 18px;
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: clamp(2.6rem, 7.6vw, 5.4rem);
+  line-height: 1.02;
+  color: #f4efe3;
+  letter-spacing: -0.035em;
+}
+
+.subtitle {
+  margin: 0 0 36px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #a19a8c;
+  letter-spacing: -0.01em;
+}
+
+.amberBtn {
+  background: #ffb000;
+  color: #07080a;
+  border: none;
+  padding: 15px 30px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+
+.amberBtn:hover:not(:disabled) {
+  background: #ffd15c;
+}
+
+.amberBtn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* BEAT 0B: CENTERED ROULETTE VOID */
+.wheelStage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.wheelPointer {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 18px;
+  color: #ffb000;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.wheelCanvas {
+  width: min(372px, 78vw);
+  height: min(372px, 78vw);
+  image-rendering: pixelated;
+  display: block;
+}
+
+.tuxPromptRow {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.wheelStatus {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(1rem, 2.1vw, 1.25rem);
+  color: #f4efe3;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.wheelSub {
+  margin-top: 2px;
+  font-size: 13px;
+  color: #8c8577;
+  text-align: center;
+}
+
+.wheelActions {
+  margin-top: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.ghostAction {
+  background: #12141a;
+  color: #e8e2d2;
+  border: none;
+  padding: 15px 20px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+
+.ghostAction:hover {
+  background: #1c1f28;
+}
+
+.eraDock {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 680px;
+}
+
+.eraBtn {
+  background: #101218;
+  color: #f4efe3;
+  border: none;
+  padding: 10px 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 140ms ease;
+}
+
+.eraBtn:hover:not(:disabled) {
+  background: #1a1d26;
+}
+
+.eraBtn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.eraBtnSolved {
+  background: #101c16;
+}
+
+.eraYear {
+  color: var(--era-accent, #ffb000);
+  font-variant-numeric: tabular-nums;
+}
+
+.eraName {
+  color: #e8e2d2;
+}
+
+.eraState {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #8c8577;
+}
+
+.eraBtnSolved .eraState {
+  color: #38ff7a;
+}
+
+@media (max-width: 900px) {
+  .screen {
+    min-height: auto;
+    padding: 36px 16px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tuxPromptRow {
+    flex-direction: column;
+    text-align: center;
+  }
+  .wheelStatus,
+  .wheelSub {
+    text-align: center;
+  }
+  .eraDock {
+    gap: 6px;
+  }
+  .eraBtn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+}

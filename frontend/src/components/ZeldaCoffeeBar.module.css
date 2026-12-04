@@ -1,0 +1,56 @@
+.barDock {
+  position: static;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.barDock:focus {
+  outline: none;
+}
+
+.barDock:focus-visible {
+  outline: 1px dashed var(--screen-accent, #ffb000);
+  outline-offset: 4px;
+}
+
+.cupCanvas {
+  width: 28px;
+  height: 28px;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.barDock[data-fatigued='true'] .cupActive {
+  animation: zeldaLowPulse 560ms steps(2, end) infinite;
+}
+
+@keyframes zeldaLowPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-2px);
+    opacity: 0.72;
+  }
+}
+
+@media (max-width: 900px) {
+  .barDock {
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barDock[data-fatigued='true'] .cupActive {
+    animation: none;
+  }
+}
