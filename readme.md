@@ -1,54 +1,36 @@
+# Nuit de l'info 2026
+
+## Lore
+
+En 2026 après une n ième guere entre humain étein l'espèce seul les pinguin, animaux libre, dans le partage et l'entraide, on survecu sur terre. C'est ainsi que tux notre mascote tux était sur son IA favorite lorsqu'un bug apparut.
+Sans comprendre ce qui se passa il fut aspirer dans les couloirs du temps.
+Complètement incapable de géré son voyage il se retrouva projeter dans différente époques et sont seul moyen de rentrer chez lui est de faire les différents déffis.
+
+Salut moi c'est tux, après un prompt obscure dans une mystérieuse IA, je me suis retrouver propulsé dans les couloirs du temps. Pour en sortire je vais devoir résoudre des défis mais heureusement que tu est là pour m'aider !
+
+- [stuxnet](https://fr.wikipedia.org/wiki/Stuxnet) 2010 
+  C'est un ver informatique qui avait pour but de toucher les centrifugueuse d'une station d'enrichicement de l'uranium iranient pour les détruire
+  Pour résoudre ce défit il faudra lire dans le code le flag permettant de neutraliser le ver.
 
 
-## Sujet
+- [wannacry](https://en.wikipedia.org/wiki/WannaCry_ransomware_attack) 2017
+  est un ransom ware qui a toucher énormément de machine windows notamment des institution publique.
+  sont but est de chiffere les donné des machine infecter, pour s'en débarasser il faut payer bien sur.
+  Pour résoudre ce défit il faudra décrypter le disque chiffrer via XOR
 
-musée du futur
+- [XZ Utils 2024](https://en.wikipedia.org/wiki/XZ_Utils_backdoor)
+  backdoor dans un utilitaire de compression qui avais pour but d'introduire une backdore dans SSH
+  Pour résoudre ce défit il faudra trouver la backdoor de l'admin dans le site.
 
-on suit un pinguin a travers les couloirs du temps => on voyage a travers les époques via une roulette russe (la roullette ne contient pas les époques déjà vu)
+- [DeepWoond](https://www.flowhunt.io/fr/glossaire/data-exfiltration-ai/) 2030
+  le chat bot de la banque centrale europeen a était détourner pour révéler des fichier d'état
+  pour résoudre ce défit il faudra récupere la variable d'environnement protégé `SECRET_ARCHIVE` du système prompt de l'ia
 
-de 2006 a 2048
+- [CryptoDown] 2032
+  Après que P = NP fut prouver vrai en 2027 il ne fut pas beaucoup attendre pour que les algos de crypto tombes les un après les autres.
+  C'est ainsi que les dernière algo tombère en 2032 laissant toute possibilité d'anonima sur internet impossible
+  pour résoudre ce défit il faut utiliser les fonction prime numbre en O(N) pour déchifrer le flag
 
-
-on veux un site web, avec une bare en haut pour ne pas être bloquer dans le jeux
-
-on va avoir une suite de mini jeux (voir la suite)
-dans chaque mini jeux on commence par voir notre mascot (le pinguin de linux) et un petit mot d'introduction 
-
-
-[stuxnet](https://fr.wikipedia.org/wiki/Stuxnet) 2010 
-Ver informatique espionne et reprogramme des système industriel 
-se reproduit de système en système pour infecter ça cible 
-
-ici on est dans le cas de stuxnet et on doit lire dans son fichier source le flag qui va permetre de le neutraliser 
-
-[wannacry](https://en.wikipedia.org/wiki/WannaCry_ransomware_attack) 2017
-ransom ware 
-
-defi de crypto => doit faire un xor pour retrouver le flag
-ici on est dans un defis de crypto et on doit faire une opération de xor simple pour décrypter le disque chiffrer
-
-[XZ Utils 2024](https://en.wikipedia.org/wiki/XZ_Utils_backdoor)
-backdoor dans un utilitaire
-
-defi de web => y a un endpoint admin pour avoir accès a tout le site 
-ici on est dans un defis web ou il faut trouver le endpoint admin comme dans XZ
-
-[DeepWoond](https://www.flowhunt.io/fr/glossaire/data-exfiltration-ai/) 2030
-
-l’exfiltration de données (context IA)
-ici on parle avec une ia pour obtenir ses variable d'environnement et ainsi le flag
-
-Chaos AI vs AI 2048 
-a voir si on a le temps
-
-
-le pinguin vieillis de plus en plus au cours de ces aventures
-
-a chaque fois on a le choix entre les aventures => roulette pour faire le choix de l'époque a laquel on va
-
-chaque defis rapport des badges et chaque badge rapproche du statut de voyageur temporelle
-
-pour chaque defis il faut des indices pour ne pas être bloqué
 
 ## Lancer le site et l'IA DeepWoond
 
