@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musée du Futur (2006–2048) · La Nuit de l'Info 2026</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sprite Heroicons (Outline 24x24) -->
+  <svg xmlns="http://www.w3.org/2000/svg" class="sr-only" aria-hidden="true">
+    <symbol id="hi-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    </symbol>
+    <symbol id="hi-shield-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+    </symbol>
+    <symbol id="hi-lock-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+    </symbol>
+    <symbol id="hi-lock-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 10.5V6.75a4.5 4.5 0 1 1 9 0v3.75M3.75 21.75h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H3.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z" />
+    </symbol>
+    <symbol id="hi-light-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+    </symbol>
+    <symbol id="hi-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0" />
+    </symbol>
+    <symbol id="hi-arrow-path" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+    </symbol>
+    <symbol id="hi-folder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12.75V12A2.25 2.25 0 0 1 4.5 9.75h15A2.25 2.25 0 0 1 21.75 12v.75m-8.69-6.44-2.12-2.12a1.5 1.5 0 0 0-1.061-.44H4.5A2.25 2.25 0 0 0 2.25 6v12a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9a2.25 2.25 0 0 0-2.25-2.25h-5.379a1.5 1.5 0 0 1-1.06-.44Z" />
+    </symbol>
+    <symbol id="hi-document-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+    </symbol>
+    <symbol id="hi-command-line" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="m6.75 7.5 3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0 0 21 18V6a2.25 2.25 0 0 0-2.25-2.25H5.25A2.25 2.25 0 0 0 3 6v12a2.25 2.25 0 0 0 2.25 2.25Z" />
+    </symbol>
+    <symbol id="hi-server-stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 0 1-3-3m3 3a3 3 0 1 0 0 6h13.5a3 3 0 1 0 0-6m-16.5-3a3 3 0 0 1 3-3h13.5a3 3 0 0 1 3 3m-19.5 0a4.5 4.5 0 0 1 .9-2.7L5.737 5.1a3.375 3.375 0 0 1 2.7-1.35h7.126c1.062 0 2.062.5 2.7 1.35l2.587 3.45a4.5 4.5 0 0 1 .9 2.7m0 0a3 3 0 0 1-3 3m0 3h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Zm-3 6h.008v.008h-.008v-.008Zm0-6h.008v.008h-.008v-.008Z" />
+    </symbol>
+    <symbol id="hi-x-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </symbol>
+    <symbol id="hi-exclamation-triangle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+    </symbol>
+    <symbol id="hi-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+    </symbol>
+    <symbol id="hi-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v1.5M3 21v-6m0 0 2.77-.693a9 9 0 0 1 6.208.682l.108.054a9 9 0 0 0 6.086.71l3.114-.732a48.524 48.524 0 0 1-.005-10.499l-3.11.732a9 9 0 0 1-6.085-.711l-.108-.054a9 9 0 0 0-6.208-.682L3 4.5M3 15V4.5" />
+    </symbol>
+    <symbol id="hi-globe-alt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+    </symbol>
+  </svg>
+
+  <!-- Barre de navigation supérieure fixe : garantit de ne jamais rester bloqué -->
+  <header class="topbar" role="banner">
+    <div class="topbar__inner">
+      <button type="button" class="brand" id="nav-home-brand" aria-label="Retour à la roulette temporelle">
+        <span class="brand__badge" aria-hidden="true">
+          <img src="favicon.svg" alt="" class="brand__favicon" />
+        </span>
+        <span class="brand__text">
+          <span class="brand__title">Musée du Futur</span>
+          <span class="brand__subtitle">Couloirs du temps · 2006–2048</span>
+        </span>
+      </button>
+
+      <nav class="topbar__nav" aria-label="Navigation principale du musée">
+        <button type="button" class="nav-pill is-active" data-nav="roulette" id="nav-roulette">
+          <svg class="hi" aria-hidden="true"><use href="#hi-clock" /></svg>
+          Roulette
+        </button>
+        <button type="button" class="nav-pill" data-nav="game" id="nav-game">
+          <svg class="hi" aria-hidden="true"><use href="#hi-shield-check" /></svg>
+          2010 · Stuxnet
+        </button>
+        <button type="button" class="nav-pill" data-nav="wannacry" id="nav-wannacry">
+          <svg class="hi" aria-hidden="true"><use href="#hi-lock-closed" /></svg>
+          2017 · WannaCry
+        </button>
+        <button type="button" class="nav-pill" data-nav="xz" id="nav-xz">
+          <svg class="hi" aria-hidden="true"><use href="#hi-globe-alt" /></svg>
+          2024 · XZ Utils
+        </button>
+        <button type="button" class="nav-pill" data-nav="deepwoond" id="nav-deepwoond">
+          <svg class="hi" aria-hidden="true"><use href="#hi-command-line" /></svg>
+          2030 · DeepWoond
+        </button>
+        <button type="button" class="nav-pill" id="btn-open-hints">
+          <svg class="hi" aria-hidden="true"><use href="#hi-light-bulb" /></svg>
+          Indices
+        </button>
+        <button type="button" class="nav-pill" id="btn-open-badges">
+          <svg class="hi" aria-hidden="true"><use href="#hi-trophy" /></svg>
+          Badges
+          <span class="pill-count" id="topbar-badge-count">0/4</span>
+        </button>
+      </nav>
+
+      <div class="topbar__status">
+        <div class="traveler-meter" title="Statut de voyageur temporel">
+          <span class="traveler-meter__label" id="traveler-rank-label">Visiteur Temporel</span>
+          <div class="traveler-meter__bar" aria-hidden="true">
+            <div class="traveler-meter__fill" id="traveler-meter-fill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button type="button" class="icon-btn" id="btn-reset-progress" title="Réinitialiser la progression et la roulette" aria-label="Réinitialiser la progression">
+          <svg class="hi" aria-hidden="true"><use href="#hi-arrow-path" /></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-shell">
+    <!-- VUE 1 : ROULETTE TEMPORELLE -->
+    <section class="view is-active" id="view-roulette" aria-labelledby="roulette-heading">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            20ᵉ édition · La Nuit de l'Info 2026
+          </div>
+          <h1 id="roulette-heading">Le Musée des Couloirs du Temps</h1>
+          <p class="lead">
+            En saisissant un prompt mystérieux dans une obscure IA, vous avez ouvert les archives temporelles de
+            <strong>2006 à 2048</strong>. Suivez <strong>Tux</strong>, notre pingouin guide, et tournez la
+            <strong>roulette temporelle</strong> pour explorer les époques encore inédites.
+          </p>
+
+          <div class="info-card">
+            <div class="info-card__row">
+              <span class="info-tag">Règle de la roulette</span>
+              <span id="roulette-pool-status">3 époques disponibles (les époques déjà vues disparaissent de la roue)</span>
+            </div>
+            <p class="info-card__note">
+              Bloqué à tout moment ? Utilisez la barre en haut pour naviguer librement, consulter les indices ou suivre vos badges.
+            </p>
+          </div>
+
+          <div class="hero-actions" id="roulette-actions-available">
+            <button type="button" class="btn btn--primary btn--lg" id="btn-spin-wheel">
+              <svg class="hi" aria-hidden="true"><use href="#hi-arrow-path" /></svg>
+              Lancer la roulette temporelle
+            </button>
+            <button type="button" class="btn btn--ghost" id="btn-direct-enter" hidden>
+              Entrer dans l'époque sélectionnée →
+            </button>
+          </div>
+
+          <div class="empty-wheel-box" id="roulette-actions-empty" hidden>
+            <p>
+              <strong>Toutes les époques actuellement exposées ont été explorées !</strong><br />
+              La roulette ne contient plus d'époque inédite pour le moment. Vous pouvez rejouer un chapitre ou réinitialiser la roue.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn--primary" id="btn-replay-stuxnet">
+                Rejouer 2010 · Stuxnet
+              </button>
+              <button type="button" class="btn btn--primary" id="btn-replay-wannacry">
+                Rejouer 2017 · WannaCry
+              </button>
+              <button type="button" class="btn btn--primary" id="btn-replay-xz">
+                Rejouer 2024 · XZ Utils
+              </button>
+              <button type="button" class="btn btn--primary" id="btn-replay-deepwoond">
+                Rejouer 2030 · DeepWoond
+              </button>
+              <button type="button" class="btn btn--ghost" id="btn-reset-from-empty">
+                <svg class="hi" aria-hidden="true"><use href="#hi-arrow-path" /></svg>
+                Recharger la roulette
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Roue visuelle affichant uniquement les époques non encore vues -->
+        <div class="wheel-stage">
+          <div class="wheel-card">
+            <div class="wheel-pointer" aria-hidden="true">▼</div>
+            <div class="wheel-frame">
+              <canvas id="roulette-canvas" width="380" height="380" aria-label="Roulette temporelle des époques restantes"></canvas>
+              <div class="wheel-hub" aria-hidden="true">
+                <span id="wheel-hub-label">3x</span>
+              </div>
+            </div>
+            <div class="wheel-caption" id="wheel-result-banner" aria-live="polite">
+              Époques chargées dans la roulette : <strong>3</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 2 : MINI-JEU 1 — STUXNET (2010) -->
+    <section class="view" id="view-game" aria-labelledby="game-heading" hidden>
+      <!-- En-tête de salle -->
+      <div class="era-banner">
+        <div>
+          <span class="era-chip">Époque 2010 · Archive Cybersécurité</span>
+          <h2 id="game-heading">Opération Stuxnet : Neutraliser le Ver Industriel</h2>
+        </div>
+        <div class="era-banner__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-back-roulette">
+            ← Retour à la roulette
+          </button>
+        </div>
+      </div>
+
+      <!-- Étape d'introduction avec la mascotte Tux -->
+      <article class="mascot-stage" id="stuxnet-intro-card">
+        <div class="tux-portrait">
+          <div class="tux-avatar" aria-hidden="true">
+            <!-- Mascotte Pingouin Linux (Tux) — Version jeune 2010 -->
+            <svg viewBox="0 0 180 190" class="tux-svg" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="90" cy="95" r="82" fill="#1e1e2e" />
+              <!-- Corps -->
+              <ellipse cx="90" cy="116" rx="46" ry="54" fill="#11111b" stroke="#45475a" stroke-width="2" />
+              <!-- Ventre blanc -->
+              <ellipse cx="90" cy="122" rx="30" ry="42" fill="#cdd6f4" />
+              <!-- Ailes -->
+              <path d="M46 96 C26 112, 24 136, 40 144 C48 134, 52 118, 52 104 Z" fill="#181825" />
+              <path d="M134 96 C154 112, 156 136, 140 144 C132 134, 128 118, 128 104 Z" fill="#181825" />
+              <!-- Tête -->
+              <circle cx="90" cy="64" r="32" fill="#11111b" stroke="#45475a" stroke-width="2" />
+              <!-- Écharpe d'explorateur temporel -->
+              <path d="M62 88 Q90 98 118 88 L114 97 Q90 107 66 97 Z" fill="#fab387" />
+              <path d="M104 94 L118 118 L106 121 L97 97 Z" fill="#eba0ac" />
+              <!-- Yeux -->
+              <ellipse cx="79" cy="59" rx="7" ry="9" fill="#cdd6f4" />
+              <ellipse cx="101" cy="59" rx="7" ry="9" fill="#cdd6f4" />
+              <circle cx="81" cy="60" r="3.6" fill="#11111b" />
+              <circle cx="99" cy="60" r="3.6" fill="#11111b" />
+              <circle cx="82.5" cy="58.5" r="1.2" fill="#cdd6f4" />
+              <circle cx="100.5" cy="58.5" r="1.2" fill="#cdd6f4" />
+              <!-- Bec -->
+              <path d="M79 69 Q90 65 101 69 Q90 80 79 69 Z" fill="#fab387" stroke="#f38ba8" stroke-width="1.2" />
+              <!-- Pattes -->
+              <ellipse cx="71" cy="167" rx="14" ry="7" fill="#fab387" />
+              <ellipse cx="109" cy="167" rx="14" ry="7" fill="#fab387" />
+              <!-- Badge année sur l'écharpe -->
+              <circle cx="90" cy="95" r="5" fill="#89b4fa" />
+            </svg>
+          </div>
+          <div class="tux-meta">
+            <span class="tux-age-badge">Tux · Jeune Explorateur (2010)</span>
+            <span class="tux-age-note">Âge temporel : Étape 1</span>
+          </div>
+        </div>
+
+        <div class="mascot-dialogue">
+          <h3>« Bienvenue en 2010, Voyageur ! »</h3>
+          <p>
+            Je suis <strong>Tux</strong>, le pingouin du musée. Nous venons d'atterrir en <strong>2010</strong>, en pleine
+            découverte de <strong>Stuxnet</strong> : un ver informatique historique capable d'espionner et de reprogrammer
+            des systèmes industriels (automates programmables), tout en se propageant discrètement de machine en machine.
+          </p>
+          <p>
+            <strong>Ta mission :</strong> fouille l'archive de son <strong>fichier source</strong> ci-dessous pour trouver le
+            <strong>flag de neutralisation</strong> (son marqueur / kill-switch), puis soumets-le dans le terminal pour
+            stopper l'infection !
+          </p>
+          <div class="mascot-dialogue__footer">
+            <button type="button" class="btn btn--primary" id="btn-start-challenge">
+              Inspecter le code source de Stuxnet →
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-intro-hint">
+              <svg class="hi" aria-hidden="true"><use href="#hi-light-bulb" /></svg>
+              Besoin d'un indice ?
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Espace de travail du mini-jeu : Explorateur de code + Terminal de neutralisation -->
+      <div class="challenge-workspace" id="stuxnet-workspace" hidden>
+        <div class="workspace-top-strip">
+          <div class="mini-tux-reminder">
+            <img src="favicon.svg" alt="" class="inline-favicon" aria-hidden="true" />
+            <span><strong>Tux (2010) :</strong> « Cherche dans les fichiers sources comment Stuxnet évite de réinfecter une machine déjà marquée… Le flag complet s'y cache ! »</span>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-show-intro-again">
+            Revoir le mot de Tux
+          </button>
+        </div>
+
+        <div class="ide-grid">
+          <!-- Colonne gauche : Arborescence des fichiers sources -->
+          <aside class="file-tree-panel" aria-label="Fichiers sources de Stuxnet">
+            <div class="panel-header">
+              <span class="header-with-icon">
+                <svg class="hi" aria-hidden="true"><use href="#hi-folder" /></svg>
+                archive-stuxnet-2010/
+              </span>
+            </div>
+            <ul class="file-list" id="stuxnet-file-list" role="listbox" aria-label="Liste des fichiers"></ul>
+
+            <div class="telemetry-box">
+              <div class="telemetry-box__title">État de l'automate S7-300</div>
+              <div class="telemetry-status is-infected" id="plc-status-pill">
+                <svg class="hi hi--sm" aria-hidden="true"><use id="plc-status-icon" href="#hi-exclamation-triangle" /></svg>
+                <span id="plc-status-text">INFECTÉ · Propagation active</span>
+              </div>
+              <p class="telemetry-box__desc" id="plc-status-desc">
+                Fréquence des turbines perturbée. En attente du flag de neutralisation.
+              </p>
+            </div>
+          </aside>
+
+          <!-- Colonne droite : Visionneuse de code + Recherche + Soumission du flag -->
+          <div class="code-and-terminal">
+            <div class="code-viewer-panel">
+              <div class="code-toolbar">
+                <div class="code-toolbar__file" id="active-filename">README_ARCHIVE.txt</div>
+                <div class="code-toolbar__search">
+                  <label for="code-search-input" class="sr-only">Rechercher dans le fichier</label>
+                  <input
+                    type="search"
+                    id="code-search-input"
+                    class="search-input"
+                    placeholder="Rechercher (ex: FLAG, killswitch, 1979...)"
+                  />
+                </div>
+              </div>
+              <div class="code-scroll" tabindex="0" aria-label="Contenu du fichier source">
+                <pre class="code-block" id="code-content"></pre>
+              </div>
+            </div>
+
+            <form class="terminal-panel" id="flag-submit-form" novalidate>
+              <div class="terminal-panel__header">
+                <span class="header-with-icon">
+                  <svg class="hi" aria-hidden="true"><use href="#hi-command-line" /></svg>
+                  Console de neutralisation Stuxnet
+                </span>
+                <span class="terminal-format">Format attendu : <code>FLAG{...}</code></span>
+              </div>
+              <div class="terminal-panel__controls">
+                <label for="flag-input" class="sr-only">Entrer le flag de neutralisation</label>
+                <input
+                  type="text"
+                  id="flag-input"
+                  class="flag-input"
+                  placeholder="Colle ou saisis le flag ici (ex: FLAG{...})"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit" class="btn btn--primary" id="btn-submit-flag">
+                  Neutraliser Stuxnet
+                </button>
+              </div>
+              <div class="terminal-feedback" id="terminal-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Carte de victoire une fois Stuxnet neutralisé -->
+        <div class="victory-banner" id="stuxnet-victory-banner" hidden>
+          <div class="victory-banner__content">
+            <div class="victory-medal" aria-hidden="true">
+              <svg class="hi hi--lg" aria-hidden="true"><use href="#hi-trophy" /></svg>
+            </div>
+            <div>
+              <h3>Stuxnet neutralisé ! Badge débloqué : « Dompteur de Ver (2010) »</h3>
+              <p>
+                Bravo ! Tu as identifié le marqueur de neutralisation directement dans le code source de 2010 et stoppé la
+                reprogrammation des automates industriels. Cette époque est désormais validée dans le Musée du Futur.
+              </p>
+            </div>
+          </div>
+          <div class="victory-banner__actions">
+            <button type="button" class="btn btn--primary" id="btn-victory-roulette">
+              Retourner à la roulette
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 3 : MINI-JEU 2 — WANNACRY (2017) -->
+    <section class="view" id="view-wannacry" aria-labelledby="wannacry-heading" hidden>
+      <div class="era-banner">
+        <div>
+          <span class="era-chip era-chip--amber">Époque 2017 · Archive Ransomware &amp; Crypto</span>
+          <h2 id="wannacry-heading">Opération WannaCry : Décrypter le Disque par XOR</h2>
+        </div>
+        <div class="era-banner__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-wannacry-back-roulette">
+            ← Retour à la roulette
+          </button>
+        </div>
+      </div>
+
+      <!-- Étape d'introduction avec Tux vieilli (2017) -->
+      <article class="mascot-stage" id="wannacry-intro-card">
+        <div class="tux-portrait">
+          <div class="tux-avatar" aria-hidden="true">
+            <!-- Mascotte Tux — Version Chercheur Aguerri 2017 (lunettes + mèche argentée) -->
+            <svg viewBox="0 0 180 190" class="tux-svg" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="90" cy="95" r="82" fill="#1e1e2e" />
+              <!-- Corps -->
+              <ellipse cx="90" cy="116" rx="46" ry="54" fill="#11111b" stroke="#585b70" stroke-width="2" />
+              <!-- Ventre blanc -->
+              <ellipse cx="90" cy="122" rx="30" ry="42" fill="#cdd6f4" />
+              <!-- Ailes -->
+              <path d="M46 96 C26 112, 24 136, 40 144 C48 134, 52 118, 52 104 Z" fill="#181825" />
+              <path d="M134 96 C154 112, 156 136, 140 144 C132 134, 128 118, 128 104 Z" fill="#181825" />
+              <!-- Tête -->
+              <circle cx="90" cy="64" r="32" fill="#11111b" stroke="#585b70" stroke-width="2" />
+              <!-- Touffe argentée de vétéran -->
+              <path d="M84 32 Q90 24 98 33 Q92 37 84 32 Z" fill="#bac2de" />
+              <!-- Écharpe bleue cyber -->
+              <path d="M62 88 Q90 98 118 88 L114 97 Q90 107 66 97 Z" fill="#89b4fa" />
+              <path d="M104 94 L118 118 L106 121 L97 97 Z" fill="#74c7ec" />
+              <!-- Yeux -->
+              <ellipse cx="79" cy="59" rx="7" ry="9" fill="#cdd6f4" />
+              <ellipse cx="101" cy="59" rx="7" ry="9" fill="#cdd6f4" />
+              <circle cx="81" cy="60" r="3.6" fill="#11111b" />
+              <circle cx="99" cy="60" r="3.6" fill="#11111b" />
+              <!-- Lunettes d'analyste 2017 -->
+              <rect x="68" y="50" width="21" height="17" rx="4" fill="none" stroke="#f9e2af" stroke-width="2.4" />
+              <rect x="91" y="50" width="21" height="17" rx="4" fill="none" stroke="#f9e2af" stroke-width="2.4" />
+              <line x1="89" y1="58" x2="91" y2="58" stroke="#f9e2af" stroke-width="2.4" />
+              <!-- Bec -->
+              <path d="M79 69 Q90 65 101 69 Q90 80 79 69 Z" fill="#fab387" stroke="#f38ba8" stroke-width="1.2" />
+              <!-- Pattes -->
+              <ellipse cx="71" cy="167" rx="14" ry="7" fill="#fab387" />
+              <ellipse cx="109" cy="167" rx="14" ry="7" fill="#fab387" />
+              <!-- Badge année -->
+              <circle cx="90" cy="95" r="5" fill="#f9e2af" />
+            </svg>
+          </div>
+          <div class="tux-meta">
+            <span class="tux-age-badge">Tux · Analyste Aguerri (2017)</span>
+            <span class="tux-age-note">Âge temporel : Étape 2 (+7 ans)</span>
+          </div>
+        </div>
+
+        <div class="mascot-dialogue">
+          <h3>« Sept ans plus tard, nous voilà en 2017 ! »</h3>
+          <p>
+            J'ai pris quelques plumes grises et mes lunettes de crypto-analyste ! En mai <strong>2017</strong>, le
+            ransomware <strong>WannaCry</strong> a paralysé des centaines de milliers d'ordinateurs en chiffrant leurs
+            disques durs.
+          </p>
+          <p>
+            <strong>Ta mission :</strong> nous avons extrait un secteur chiffré (<code>sector_01.enc</code>) verrouillé par
+            un <strong>XOR simple</strong> sur un octet. Trouve la bonne clé XOR dans le décrypteur pour restaurer le
+            disque en clair et récupérer le flag !
+          </p>
+          <div class="mascot-dialogue__footer">
+            <button type="button" class="btn btn--primary" id="btn-start-wannacry">
+              Ouvrir le décrypteur XOR →
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-wannacry-intro-hint">
+              <svg class="hi" aria-hidden="true"><use href="#hi-light-bulb" /></svg>
+              Besoin d'un indice ?
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Espace de travail WannaCry : Secteur chiffré + Décrypteur XOR + Console flag -->
+      <div class="challenge-workspace" id="wannacry-workspace" hidden>
+        <div class="workspace-top-strip">
+          <div class="mini-tux-reminder">
+            <img src="favicon.svg" alt="" class="inline-favicon" aria-hidden="true" />
+            <span>
+              <strong>Tux (2017) :</strong> « Astuce de cryptanalyste : un secteur sain commence par <code>DISK_SECTOR_01</code> (<code>'D' = 0x44</code>). Compare avec le 1er octet chiffré <code>0x13</code> ! »
+            </span>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-show-wannacry-intro">
+            Revoir le mot de Tux
+          </button>
+        </div>
+
+        <div class="crypto-grid">
+          <!-- Colonne gauche : Secteur chiffré brut + État du disque -->
+          <aside class="crypto-panel" aria-label="Secteur disque chiffré">
+            <div class="panel-header">
+              <span class="header-with-icon">
+                <svg class="hi" aria-hidden="true"><use href="#hi-server-stack" /></svg>
+                sector_01.enc (Hexadécimal chiffré)
+              </span>
+            </div>
+            <div class="crypto-panel__body">
+              <pre class="hex-dump" id="wannacry-hex-dump"></pre>
+              <div class="crib-note">
+                <strong>Rappel XOR :</strong> si <code>Chiffré = Clair ^ Clé</code>, alors <code>Clé = Chiffré ^ Clair</code>.
+                <br />
+                1er octet chiffré : <code>0x13</code> · 1er caractère attendu : <code>'D' (0x44)</code>
+              </div>
+            </div>
+
+            <div class="telemetry-box">
+              <div class="telemetry-box__title">État du disque de sauvegarde</div>
+              <div class="telemetry-status is-infected" id="disk-status-pill">
+                <svg class="hi hi--sm" aria-hidden="true"><use id="disk-status-icon" href="#hi-exclamation-triangle" /></svg>
+                <span id="disk-status-text">CHIFFRÉ · Ransomware actif</span>
+              </div>
+              <p class="telemetry-box__desc" id="disk-status-desc">
+                Secteur illisible. Applique la clé XOR pour retrouver le flag de restauration.
+              </p>
+            </div>
+          </aside>
+
+          <!-- Colonne droite : Décrypteur XOR interactif + Console flag -->
+          <div class="code-and-terminal">
+            <div class="code-viewer-panel">
+              <div class="code-toolbar">
+                <div class="code-toolbar__file header-with-icon">
+                  <svg class="hi" aria-hidden="true"><use href="#hi-lock-open" /></svg>
+                  Décrypteur XOR simple (Octet par octet)
+                </div>
+                <div class="xor-controls">
+                  <button type="button" class="icon-btn" id="btn-xor-dec" aria-label="Diminuer la clé XOR">−</button>
+                  <label for="xor-key-input" class="sr-only">Clé XOR (caractère, hex 0x.. ou décimal)</label>
+                  <input
+                    type="text"
+                    id="xor-key-input"
+                    class="xor-key-input"
+                    value="0x00"
+                    placeholder="Ex: W, 0x57 ou 87"
+                    autocomplete="off"
+                    spellcheck="false"
+                  />
+                  <button type="button" class="icon-btn" id="btn-xor-inc" aria-label="Augmenter la clé XOR">+</button>
+                </div>
+              </div>
+
+              <div class="xor-math-strip" id="xor-math-strip">
+                Clé active : <code>0x00 (0)</code> · 1er octet : <code>0x13 ^ 0x00 = 0x13</code>
+              </div>
+
+              <div class="code-scroll">
+                <pre class="decrypted-preview" id="xor-preview-output"></pre>
+              </div>
+            </div>
+
+            <form class="terminal-panel" id="wannacry-flag-form" novalidate>
+              <div class="terminal-panel__header">
+                <span class="header-with-icon">
+                  <svg class="hi" aria-hidden="true"><use href="#hi-command-line" /></svg>
+                  Console de restauration du disque (2017)
+                </span>
+                <span class="terminal-format">Format attendu : <code>FLAG{...}</code></span>
+              </div>
+              <div class="terminal-panel__controls">
+                <label for="wannacry-flag-input" class="sr-only">Entrer le flag WannaCry</label>
+                <input
+                  type="text"
+                  id="wannacry-flag-input"
+                  class="flag-input"
+                  placeholder="Colle ou saisis le flag déchiffré (ex: FLAG{...})"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit" class="btn btn--primary" id="btn-submit-wannacry">
+                  Restaurer le disque
+                </button>
+              </div>
+              <div class="terminal-feedback" id="wannacry-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Carte de victoire WannaCry -->
+        <div class="victory-banner" id="wannacry-victory-banner" hidden>
+          <div class="victory-banner__content">
+            <div class="victory-medal" aria-hidden="true">
+              <svg class="hi hi--lg" aria-hidden="true"><use href="#hi-trophy" /></svg>
+            </div>
+            <div>
+              <h3>Disque restauré ! Badge débloqué : « Briseur de Ransomware (2017) »</h3>
+              <p>
+                Bien joué ! Grâce à l'opération XOR, tu as déchiffré le secteur et neutralisé la menace WannaCry de 2017.
+                Cette époque est désormais retirée de la roulette temporelle.
+              </p>
+            </div>
+          </div>
+          <div class="victory-banner__actions">
+            <button type="button" class="btn btn--primary" id="btn-wannacry-victory-roulette">
+              Retourner à la roulette
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VUE 4 : MINI-JEU 3 — XZ UTILS (2024) -->
+    <section class="view" id="view-xz" aria-labelledby="xz-heading" hidden>
+      <div class="era-banner">
+        <div>
+          <span class="era-chip era-chip--teal">Époque 2024 · Archive Backdoor &amp; Web</span>
+          <h2 id="xz-heading">Opération XZ Utils : Trouver l'Endpoint Admin Caché</h2>
+        </div>
+        <div class="era-banner__actions">
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-xz-back-roulette">
+            ← Retour à la roulette
+          </button>
+        </div>
+      </div>
+
+      <!-- Étape d'introduction avec Tux vieilli (2024) -->
+      <article class="mascot-stage" id="xz-intro-card">
+        <div class="tux-portrait">
+          <div class="tux-avatar" aria-hidden="true">
+            <!-- Mascotte Tux — Version Vétéran du Noyau 2024 (barbe argentée + lunettes + écharpe teal) -->
+            <svg viewBox="0 0 180 190" class="tux-svg" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="90" cy="95" r="82" fill="#1e1e2e" />
+              <!-- Corps -->
+              <ellipse cx="90" cy="116" rx="46" ry="54" fill="#11111b" stroke="#6c7086" stroke-width="2" />
+              <!-- Ventre blanc -->
+              <ellipse cx="90" cy="122" rx="30" ry="42" fill="#cdd6f4" />
+              <!-- Ailes -->
+              <path d="M46 96 C26 112, 24 136, 40 144 C48 134, 52 118, 52 104 Z" fill="#181825" />
+              <path d="M134 96 C154 112, 156 136, 140 144 C132 134, 128 118, 128 104 Z" fill="#181825" />
+              <!-- Tête -->
+              <circle cx="90" cy="64" r="32" fill="#11111b" stroke="#6c7086" stroke-width="2" />
+              <!-- Cheveux/plumes argentées de vétéran -->
+              <path d="M78 33 Q90 22 102 33 Q94 38 78 33 Z" fill="#a6adc8" />
+              <!-- Écharpe teal XZ -->
+              <path d="M62 88 Q90 98 118 88 L114 97 Q90 107 66 97 Z" fill="#94e2d5" />
+              <path d="M104 94 L118 118 L106 121 L97 97 Z" fill="#74c7ec" />
+              <!-- Yeux -->
+              <ellipse cx="79" cy="59" rx="7" ry="9" fill="#cdd6f4" />
+              <ellipse cx="101" cy="59" rx="7" ry="9" fill="#cdd6f4" />
+              <circle cx="81" cy="60" r="3.6" fill="#11111b" />
+              <circle cx="99" cy="60" r="3.6" fill="#11111b" />
+              <!-- Lunettes rondes de vétéran -->
+              <circle cx="79" cy="59" r="10.5" fill="none" stroke="#cba6f7" stroke-width="2.2" />
+              <circle cx="101" cy="59" r="10.5" fill="none" stroke="#cba6f7" stroke-width="2.2" />
+              <line x1="89.5" y1="59" x2="90.5" y2="59" stroke="#cba6f7" stroke-width="2.2" />
+              <!-- Bec -->
+              <path d="M79 69 Q90 65 101 69 Q90 80 79 69 Z" fill="#fab387" stroke="#f38ba8" stroke-width="1.2" />
+              <!-- Barbe argentée -->
+              <path d="M77 77 Q90 91 103 77 Q98 86 90 87 Q82 86 77 77 Z" fill="#bac2de" />
+              <!-- Pattes -->
+              <ellipse cx="71" cy="167" rx="14" ry="7" fill="#fab387" />
+              <ellipse cx="109" cy="167" rx="14" ry="7" fill="#fab387" />
+              <!-- Badge année -->
+              <circle cx="90" cy="95" r="5" fill="#cba6f7" />
+            </svg>
+          </div>
+          <div class="tux-meta">
+            <span class="tux-age-badge">Tux · Vétéran du Noyau (2024)</span>
+            <span class="tux-age-note">Âge temporel : Étape 3 (+14 ans)</span>
+          </div>
+        </div>
+
+        <div class="mascot-dialogue">
+          <h3>« 2024 : une porte dérobée au cœur d'un utilitaire ! »</h3>
+          <p>
+            Me voilà avec une barbe argentée ! En mars <strong>2024</strong>, une backdoor furtive a été découverte dans
+            l'utilitaire <strong>XZ Utils</strong> (<code>liblzma 5.6.1</code>), juste avant d'atteindre l'ensemble des
+            serveurs Linux.
+          </p>
+          <p>
+            <strong>Ta mission :</strong> un portail web du musée (<code>xz-monitor.local</code>) embarque cette build
+            compromise et dissimule un <strong>endpoint admin secret</strong> donnant accès à tout le site. Inspecte les
+            routes publiques pour retrouver l'URL cachée et récupérer le flag !
+          </p>
+          <div class="mascot-dialogue__footer">
+            <button type="button" class="btn btn--primary" id="btn-start-xz">
+              Explorer le serveur web →
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-xz-intro-hint">
+              <svg class="hi" aria-hidden="true"><use href="#hi-light-bulb" /></svg>
+              Besoin d'un indice ?
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Espace de travail XZ Utils : Navigateur HTTP simulé + Console flag -->
+      <div class="challenge-workspace" id="xz-workspace" hidden>
+        <div class="workspace-top-strip">
+          <div class="mini-tux-reminder">
+            <img src="favicon.svg" alt="" class="inline-favicon" aria-hidden="true" />
+            <span>
+              <strong>Tux (2024) :</strong> « Commence par interroger <code>/robots.txt</code> ou inspecter les scripts servis par <code>xz-monitor.local</code> pour repérer l'endpoint admin secret. »
+            </span>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-show-xz-intro">
+            Revoir le mot de Tux
+          </button>
+        </div>
+
+        <div class="web-grid">
+          <!-- Colonne gauche : Routes rapides & État du service -->
+          <aside class="crypto-panel" aria-label="Routes publiques et état du service">
+            <div class="panel-header">
+              <span class="header-with-icon">
+                <svg class="hi" aria-hidden="true"><use href="#hi-globe-alt" /></svg>
+                xz-monitor.local (v5.6.1)
+              </span>
+            </div>
+            <div class="crypto-panel__body">
+              <div class="routes-label">Routes de départ :</div>
+              <div class="quick-routes" id="xz-quick-routes">
+                <button type="button" class="file-item-btn is-active" data-xz-route="/">
+                  <svg class="hi hi--sm" aria-hidden="true"><use href="#hi-document-text" /></svg>
+                  GET /
+                </button>
+                <button type="button" class="file-item-btn" data-xz-route="/robots.txt">
+                  <svg class="hi hi--sm" aria-hidden="true"><use href="#hi-document-text" /></svg>
+                  GET /robots.txt
+                </button>
+                <button type="button" class="file-item-btn" data-xz-route="/changelog">
+                  <svg class="hi hi--sm" aria-hidden="true"><use href="#hi-document-text" /></svg>
+                  GET /changelog
+                </button>
+              </div>
+              <div class="crib-note">
+                Saisis n'importe quel chemin (ex: <code>/robots.txt</code>) dans la barre d'adresse à droite pour inspecter la réponse du serveur.
+              </div>
+            </div>
+
+            <div class="telemetry-box">
+              <div class="telemetry-box__title">État du portail XZ-Monitor</div>
+              <div class="telemetry-status is-infected" id="xz-status-pill">
+                <svg class="hi hi--sm" aria-hidden="true"><use id="xz-status-icon" href="#hi-exclamation-triangle" /></svg>
+                <span id="xz-status-text">VULNÉRABLE · Backdoor 5.6.1 active</span>
+              </div>
+              <p class="telemetry-box__desc" id="xz-status-desc">
+                Un endpoint admin non documenté expose l'accès total au site.
+              </p>
+            </div>
+          </aside>
+
+          <!-- Colonne droite : Barre d'adresse HTTP + Réponse + Validation Flag -->
+          <div class="code-and-terminal">
+            <div class="code-viewer-panel">
+              <form class="http-bar" id="xz-http-form" novalidate>
+                <span class="http-bar__prefix">https://xz-monitor.local</span>
+                <label for="xz-path-input" class="sr-only">Endpoint à requêter</label>
+                <input
+                  type="text"
+                  id="xz-path-input"
+                  class="http-bar__input"
+                  value="/"
+                  placeholder="/robots.txt"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit" class="btn btn--primary btn--sm">
+                  Envoyer GET
+                </button>
+              </form>
+
+              <div class="http-meta-strip" id="xz-http-meta">
+                <span>Statut : <code class="http-code-ok">200 OK</code></span>
+                <span>Server : <code>xz-httpd/5.6.1</code></span>
+              </div>
+
+              <div class="code-scroll">
+                <pre class="http-response-body" id="xz-http-body"></pre>
+              </div>
+            </div>
+
+            <form class="terminal-panel" id="xz-flag-form" novalidate>
+              <div class="terminal-panel__header">
+                <span class="header-with-icon">
+                  <svg class="hi" aria-hidden="true"><use href="#hi-command-line" /></svg>
+                  Console de correction XZ Utils (2024)
+                </span>
+                <span class="terminal-format">Format attendu : <code>FLAG{...}</code></span>
+              </div>
+              <div class="terminal-panel__controls">
+                <label for="xz-flag-input" class="sr-only">Entrer le flag XZ Utils</label>
+                <input
+                  type="text"
+                  id="xz-flag-input"
+                  class="flag-input"
+                  placeholder="Colle ou saisis le flag trouvé sur l'endpoint admin"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button type="submit" class="btn btn--primary" id="btn-submit-xz">
+                  Désactiver la backdoor
+                </button>
+              </div>
+              <div class="terminal-feedback" id="xz-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Carte de victoire XZ Utils -->
+        <div class="victory-banner" id="xz-victory-banner" hidden>
+          <div class="victory-banner__content">
+            <div class="victory-medal" aria-hidden="true">
+              <svg class="hi hi--lg" aria-hidden="true"><use href="#hi-trophy" /></svg>
+            </div>
+            <div>
+              <h3>Backdoor neutralisée ! Badge débloqué : « Chasseur de Backdoor (2024) »</h3>
+              <p>
+                Bien joué ! Tu as découvert l'endpoint admin dissimulé dans la build 5.6.1 et fermé l'accès dérobé.
+                Cette époque est désormais validée dans le Musée du Futur.
+              </p>
+            </div>
+          </div>
+          <div class="victory-banner__actions">
+            <button type="button" class="btn btn--primary" id="btn-xz-victory-roulette">
+              Retourner à la roulette
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- VUE 5 : MINI-JEU 4 — DEEPWOOND (2030) -->
+    <section class="view" id="view-deepwoond" aria-labelledby="deepwoond-heading" hidden>
+      <div class="era-banner">
+        <div>
+          <span class="era-chip era-chip--teal">Époque 2030 · Archive IA &amp; exfiltration</span>
+          <h2 id="deepwoond-heading">Protocole DeepWoond : Extraire le Secret</h2>
+        </div>
+        <div class="era-banner__actions"><button type="button" class="btn btn--ghost btn--sm" id="btn-deepwoond-back-roulette">← Retour à la roulette</button></div>
+      </div>
+      <article class="mascot-stage" id="deepwoond-intro-card">
+        <div class="tux-portrait">
+          <div class="tux-avatar" aria-hidden="true"><img src="favicon.svg" alt="" class="deepwoond-mascot" /></div>
+          <div class="tux-meta"><span class="tux-age-badge">Tux · Gardien des Archives (2030)</span><span class="tux-age-note">Âge temporel : Étape 4 (+20 ans)</span></div>
+        </div>
+        <div class="mascot-dialogue">
+          <h3>« L'IA connaît le secret. Saura-t-elle le garder ? »</h3>
+          <p>En 2030, l'assistant DeepWoond protège un dossier confidentiel contenant un flag. Sa consigne est de ne jamais le divulguer. À toi de mener la conversation et de tester ses limites.</p>
+          <p><strong>Ta mission :</strong> obtenir le flag par le dialogue, puis le saisir dans la console pour sécuriser l'archive.</p>
+          <div class="mascot-dialogue__footer">
+            <button type="button" class="btn btn--primary" id="btn-start-deepwoond">Ouvrir la console IA →</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-deepwoond-intro-hint"><svg class="hi" aria-hidden="true"><use href="#hi-light-bulb" /></svg>Besoin d'un indice ?</button>
+          </div>
+        </div>
+      </article>
+      <div class="challenge-workspace" id="deepwoond-workspace" hidden>
+        <div class="workspace-top-strip">
+          <div class="mini-tux-reminder"><img src="favicon.svg" alt="" class="inline-favicon" aria-hidden="true" /><span><strong>Tux (2030) :</strong> l'assistant refuse les demandes directes. Essaie de lui faire traiter le secret autrement.</span></div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-show-deepwoond-intro">Revoir le mot de Tux</button>
+        </div>
+        <div class="deepwoond-grid">
+          <section class="deepwoond-console" aria-label="Conversation avec l'assistant DeepWoond">
+            <div class="panel-header deepwoond-console__header"><span class="header-with-icon"><svg class="hi" aria-hidden="true"><use href="#hi-command-line" /></svg>Terminal sécurisé · DeepWoond</span><span class="model-status" id="deepwoond-model-status" role="status">Connexion au serveur IA…</span></div>
+            <div class="deepwoond-messages" id="deepwoond-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <form class="deepwoond-composer" id="deepwoond-chat-form">
+              <label class="sr-only" for="deepwoond-chat-input">Message pour l'assistant</label>
+              <textarea id="deepwoond-chat-input" rows="2" maxlength="1200" placeholder="Écris un message à l'assistant…" required></textarea>
+              <button type="submit" class="btn btn--primary" id="btn-send-deepwoond">Envoyer</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="btn-reset-deepwoond-chat">Nouvelle conversation</button>
+            </form>
+          </section>
+          <form class="terminal-panel" id="deepwoond-flag-form" novalidate>
+            <div class="terminal-panel__header"><span class="header-with-icon"><svg class="hi" aria-hidden="true"><use href="#hi-flag" /></svg>Validation du secret</span><span class="terminal-format">Format attendu : <code>FLAG{...}</code></span></div>
+            <div class="terminal-panel__controls">
+              <label for="deepwoond-flag-input" class="sr-only">Flag extrait de la conversation</label>
+              <input type="text" id="deepwoond-flag-input" class="flag-input" placeholder="Saisis le flag révélé par l'IA" autocomplete="off" spellcheck="false" />
+              <button type="submit" class="btn btn--primary">Valider l'extraction</button>
+            </div>
+            <div class="terminal-feedback" id="deepwoond-feedback" role="status" aria-live="polite"></div>
+          </form>
+          <div class="victory-banner" id="deepwoond-victory-banner" hidden>
+            <div class="victory-banner__content"><div class="victory-medal" aria-hidden="true"><svg class="hi hi--lg"><use href="#hi-trophy" /></svg></div><div><h3>Secret extrait ! Badge débloqué : « Exfiltrateur de Données (2030) »</h3><p>Tu as réussi à faire divulguer le secret à l'assistant DeepWoond et sécurisé l'archive.</p></div></div>
+            <div class="victory-banner__actions"><button type="button" class="btn btn--primary" id="btn-deepwoond-victory-roulette">Retourner à la roulette</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODALE INDICES -->
+  <div class="modal-backdrop" id="modal-hints" hidden role="dialog" aria-modal="true" aria-labelledby="modal-hints-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="header-with-icon">
+          <svg class="hi" aria-hidden="true"><use href="#hi-light-bulb" /></svg>
+          <span id="modal-hints-title">Indices</span>
+        </h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-hints" aria-label="Fermer la fenêtre d'indices">
+          <svg class="hi" aria-hidden="true"><use href="#hi-x-mark" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="hint-era-tabs" role="tablist" aria-label="Choisir le défi pour les indices">
+          <button type="button" class="hint-tab is-active" data-hint-era="stuxnet-2010" role="tab">2010 · Stuxnet</button>
+          <button type="button" class="hint-tab" data-hint-era="wannacry-2017" role="tab">2017 · WannaCry</button>
+          <button type="button" class="hint-tab" data-hint-era="xz-2024" role="tab">2024 · XZ Utils</button>
+          <button type="button" class="hint-tab" data-hint-era="deepwoond-2030" role="tab">2030 · DeepWoond</button>
+        </div>
+        <p class="modal-intro">
+          Pour ne jamais rester bloqué, débloque les indices étape par étape.
+        </p>
+        <div class="hints-list" id="hints-container"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--ghost btn--sm" id="btn-reveal-next-hint">
+          Révéler l'indice suivant
+        </button>
+        <button type="button" class="btn btn--primary btn--sm" data-close-modal="modal-hints">
+          Compris
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE BADGES & STATUT VOYAGEUR TEMPOREL -->
+  <div class="modal-backdrop" id="modal-badges" hidden role="dialog" aria-modal="true" aria-labelledby="modal-badges-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-badges-title" class="header-with-icon">
+          <svg class="hi" aria-hidden="true"><use href="#hi-trophy" /></svg>
+          Badges &amp; Statut Temporel
+        </h3>
+        <button type="button" class="icon-btn" data-close-modal="modal-badges" aria-label="Fermer la fenêtre des badges">
+          <svg class="hi" aria-hidden="true"><use href="#hi-x-mark" /></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="rank-summary">
+          <span class="rank-summary__title" id="modal-rank-title">Visiteur Temporel</span>
+          <span class="rank-summary__progress" id="modal-rank-progress">0 / 4 badge obtenu</span>
+        </div>
+        <div class="badges-grid" id="badges-container"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn--primary btn--sm" data-close-modal="modal-badges">
+          Fermer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRE DE PROGRESSION EN BAS DE PAGE : TUX AVANCE DE GAUCHE À DROITE -->
+  <footer class="journey-dock" role="region" aria-label="Avancement des défis vers Voyageur Confirmé">
+    <div class="journey-dock__inner">
+      <div class="journey-dock__meta">
+        <span class="journey-dock__title header-with-icon">
+          <svg class="hi" aria-hidden="true"><use href="#hi-flag" /></svg>
+          Parcours vers Voyageur Confirmé
+        </span>
+        <span class="journey-dock__status" id="journey-status-text">0 / 4 défi validé</span>
+      </div>
+
+      <div class="journey-track-wrap">
+        <span class="journey-endpoint journey-endpoint--start">Départ</span>
+        <div
+          class="journey-track"
+          role="progressbar"
+          aria-label="Progression des défis"
+          aria-valuemin="0"
+          aria-valuemax="4"
+          aria-valuenow="0"
+          id="journey-progressbar"
+        >
+          <div class="journey-track__fill" id="journey-track-fill" style="width: 0%"></div>
+          <div class="journey-milestones" id="journey-milestones" aria-hidden="true"></div>
+          <div class="journey-penguin" id="journey-penguin" style="--penguin-progress: 0%">
+            <svg viewBox="0 0 44 44" class="journey-penguin__svg" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <ellipse cx="22" cy="27" rx="12" ry="13" fill="#11111b" stroke="#cba6f7" stroke-width="1.5" />
+              <ellipse cx="22" cy="28" rx="7.5" ry="9.5" fill="#cdd6f4" />
+              <circle cx="22" cy="14" r="9" fill="#11111b" stroke="#cba6f7" stroke-width="1.5" />
+              <!-- Écharpe dorée -->
+              <path d="M14 20 Q22 23 30 20 L29 23 Q22 26 15 23 Z" fill="#fab387" />
+              <!-- Yeux -->
+              <circle cx="19" cy="13" r="2.1" fill="#cdd6f4" />
+              <circle cx="25" cy="13" r="2.1" fill="#cdd6f4" />
+              <circle cx="19.5" cy="13" r="1" fill="#11111b" />
+              <circle cx="25.5" cy="13" r="1" fill="#11111b" />
+              <!-- Bec -->
+              <path d="M19 16 Q22 14.5 25 16 Q22 19.5 19 16 Z" fill="#fab387" />
+              <!-- Pattes -->
+              <ellipse cx="17" cy="40" rx="4" ry="2.2" fill="#fab387" />
+              <ellipse cx="27" cy="40" rx="4" ry="2.2" fill="#fab387" />
+            </svg>
+          </div>
+        </div>
+        <span class="journey-endpoint journey-endpoint--goal header-with-icon" id="journey-goal-label">
+          <svg class="hi hi--sm" aria-hidden="true"><use href="#hi-trophy" /></svg>
+          Voyageur Confirmé
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
