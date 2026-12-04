@@ -46,6 +46,20 @@ Voyager à travers les époques épuise Tux : sa **barre de tasses façon Zelda*
 
 ---
 
+## Défis partenaires
+
+- [Litha Coffee Loading](defis/litha-coffee-loading/README.md) : machine à café Litha Espresso en modale de chargement, dans le jeu et en composant autonome ([`packages/litha-espresso-loading`](packages/litha-espresso-loading/README.md)).
+
+## Lancer le jeu (frontend React)
+
+```sh
+cd frontend
+npm install
+npm run dev
+```
+
+Ouvrir http://localhost:5173. Les détails sont dans [`frontend/README.md`](frontend/README.md). L'ancienne version v0 (`index.html`, `app.js`, `server.py`) reste à la racine.
+
 ## Lancer le site et l'IA DeepWoond
 
 Le mini-jeu DeepWoond utilise Ollama sur la machine qui héberge le site. Le navigateur contacte uniquement le petit serveur Python du projet ; il ne télécharge pas le modèle et ne reçoit jamais la consigne système ni le flag attendu.

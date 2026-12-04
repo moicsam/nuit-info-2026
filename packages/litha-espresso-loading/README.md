@@ -1,12 +1,21 @@
 # `litha-espresso-loading`
 
+Part du [défi Litha Coffee Loading](../../defis/litha-coffee-loading/README.md) de la Nuit de l'Info 2026.
+
 Indicateur de chargement modal animé en pixel art aux couleurs de **Litha Espresso Chartres** (`#0B663A`, `#168A52`, `#FBF7EE`), autonome, sans dépendance et compatible Vanilla JS, Web Component, React et Vue.
 
 ## Installation
 
+Le paquet n'est pas publié sur npm. Depuis ce dépôt :
+
 ```bash
-npm install litha-espresso-loading
+cd packages/litha-espresso-loading
+npm install
+npm run build   # génère dist/
+npm test
 ```
+
+Pour l'utiliser dans un autre projet, installer le dossier en local : `npm install ../chemin/vers/packages/litha-espresso-loading`.
 
 ## Utilisation rapide (Vanilla JS)
 
