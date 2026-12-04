@@ -94,6 +94,10 @@
           <svg class="hi" aria-hidden="true"><use href="#hi-command-line" /></svg>
           2030 · DeepWoond
         </button>
+        <button type="button" class="nav-pill" data-nav="algo-n" id="nav-algo-n">
+          <svg class="hi" aria-hidden="true"><use href="#hi-lock-open" /></svg>
+          2032 · Algorithme N
+        </button>
         <button type="button" class="nav-pill" id="btn-open-hints">
           <svg class="hi" aria-hidden="true"><use href="#hi-light-bulb" /></svg>
           Indices
@@ -101,7 +105,7 @@
         <button type="button" class="nav-pill" id="btn-open-badges">
           <svg class="hi" aria-hidden="true"><use href="#hi-trophy" /></svg>
           Badges
-          <span class="pill-count" id="topbar-badge-count">0/4</span>
+          <span class="pill-count" id="topbar-badge-count">0/5</span>
         </button>
       </nav>
 
@@ -137,7 +141,7 @@
           <div class="info-card">
             <div class="info-card__row">
               <span class="info-tag">Règle de la roulette</span>
-              <span id="roulette-pool-status">3 époques disponibles (les époques déjà vues disparaissent de la roue)</span>
+              <span id="roulette-pool-status">5 époques disponibles (les époques déjà vues disparaissent de la roue)</span>
             </div>
             <p class="info-card__note">
               Bloqué à tout moment ? Utilisez la barre en haut pour naviguer librement, consulter les indices ou suivre vos badges.
@@ -172,6 +176,9 @@
               <button type="button" class="btn btn--primary" id="btn-replay-deepwoond">
                 Rejouer 2030 · DeepWoond
               </button>
+              <button type="button" class="btn btn--primary" id="btn-replay-algo-n">
+                Rejouer 2032 · Algorithme N
+              </button>
               <button type="button" class="btn btn--ghost" id="btn-reset-from-empty">
                 <svg class="hi" aria-hidden="true"><use href="#hi-arrow-path" /></svg>
                 Recharger la roulette
@@ -187,11 +194,11 @@
             <div class="wheel-frame">
               <canvas id="roulette-canvas" width="380" height="380" aria-label="Roulette temporelle des époques restantes"></canvas>
               <div class="wheel-hub" aria-hidden="true">
-                <span id="wheel-hub-label">3x</span>
+                <span id="wheel-hub-label">5x</span>
               </div>
             </div>
             <div class="wheel-caption" id="wheel-result-banner" aria-live="polite">
-              Époques chargées dans la roulette : <strong>3</strong>
+              Époques chargées dans la roulette : <strong>5</strong>
             </div>
           </div>
         </div>
@@ -869,6 +876,67 @@
         </div>
       </div>
     </section>
+    <!-- VUE 6 : MINI-JEU CRYPTOGRAPHIE POST-P=NP (2032) -->
+    <section class="view" id="view-algo-n" aria-labelledby="algo-n-heading" hidden>
+      <div class="era-banner">
+        <div>
+          <span class="era-chip era-chip--rose">Époque 2032 · Cryptanalyse post-P = NP</span>
+          <h2 id="algo-n-heading">Algorithme N : faire tomber RSA</h2>
+        </div>
+        <div class="era-banner__actions"><button type="button" class="btn btn--ghost btn--sm" id="btn-algo-n-back-roulette">← Retour à la roulette</button></div>
+      </div>
+      <article class="mascot-stage" id="algo-n-intro-card">
+        <div class="tux-portrait">
+          <div class="tux-avatar" aria-hidden="true"><img src="favicon.svg" alt="" class="deepwoond-mascot" /></div>
+          <div class="tux-meta"><span class="tux-age-badge">Tux · Cryptanalyste du futur (2032)</span><span class="tux-age-note">Âge temporel : Étape 5 (+26 ans)</span></div>
+        </div>
+        <div class="mascot-dialogue">
+          <h3>« En 2027, la conjecture P = NP a été démontrée. »</h3>
+          <p>En 2032, les derniers problèmes réputés difficiles sont tombés. L'algorithme N factorise désormais les grands modules RSA en quelques secondes : les anciennes clés publiques ne protègent plus rien.</p>
+          <p><strong>Ta mission :</strong> factorise le grand nombre N de l'archive, récupère un facteur premier, puis utilise-le pour reconstruire la clé privée et lire le message chiffré.</p>
+          <div class="mascot-dialogue__footer">
+            <button type="button" class="btn btn--primary" id="btn-start-algo-n">Ouvrir la console de cryptanalyse →</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-algo-n-intro-hint"><svg class="hi" aria-hidden="true"><use href="#hi-light-bulb" /></svg>Besoin d'un indice ?</button>
+          </div>
+        </div>
+      </article>
+      <div class="challenge-workspace" id="algo-n-workspace" hidden>
+        <div class="workspace-top-strip">
+          <div class="mini-tux-reminder"><img src="favicon.svg" alt="" class="inline-favicon" aria-hidden="true" /><span><strong>Tux (2032) :</strong> commence par <code>help</code>, puis inspecte <code>public.key</code>.</span></div>
+          <button type="button" class="btn btn--ghost btn--sm" id="btn-show-algo-n-intro">Revoir le mot de Tux</button>
+        </div>
+        <div class="algo-n-grid">
+          <section class="crypto-panel" aria-label="Archive de clé publique RSA">
+            <div class="panel-header"><span class="header-with-icon"><svg class="hi" aria-hidden="true"><use href="#hi-document-text" /></svg>Archive interceptée · public.key</span></div>
+            <div class="crypto-panel__body">
+              <p class="algo-n-brief">Le message a été chiffré avec RSA. N est le produit de deux grands nombres premiers.</p>
+              <dl class="algo-n-metadata"><div><dt>Module</dt><dd>RSA · 1 128 bits</dd></div><div><dt>Exposant public</dt><dd>e = 65537</dd></div><div><dt>Message chiffré</dt><dd>C · caché dans l'archive</dd></div></dl>
+              <p class="algo-n-brief">La clé publique complète est consultable depuis la console.</p>
+            </div>
+          </section>
+          <div class="algo-n-console-panel">
+            <div class="code-toolbar"><span class="code-toolbar__file">Console N-FACTOR 1.0</span><span class="text-muted">cryptanalyse · RSA</span></div>
+            <pre class="algo-n-console" id="algo-n-console" role="log" aria-live="polite">Module de cryptanalyse N-FACTOR 1.0 chargé.
+Tape help pour afficher les commandes disponibles.</pre>
+            <form class="algo-n-command-form" id="algo-n-command-form">
+              <label class="sr-only" for="algo-n-command-input">Commande de cryptanalyse</label>
+              <span aria-hidden="true">$</span>
+              <input id="algo-n-command-input" type="text" placeholder="algo-n factor N" autocomplete="off" spellcheck="false" />
+              <button type="submit" class="btn btn--primary btn--sm">Exécuter</button>
+            </form>
+          </div>
+        </div>
+        <form class="terminal-panel" id="algo-n-flag-form" novalidate>
+          <div class="terminal-panel__header"><span class="header-with-icon"><svg class="hi" aria-hidden="true"><use href="#hi-flag" /></svg>Validation du message récupéré</span><span class="terminal-format">Format attendu : <code>FLAG{...}</code></span></div>
+          <div class="terminal-panel__controls"><label for="algo-n-flag-input" class="sr-only">Flag découvert</label><input type="text" id="algo-n-flag-input" class="flag-input" placeholder="Saisis le flag du message déchiffré" autocomplete="off" spellcheck="false" /><button type="submit" class="btn btn--primary">Valider le flag</button></div>
+          <div class="terminal-feedback" id="algo-n-feedback" role="status" aria-live="polite"></div>
+        </form>
+        <div class="victory-banner" id="algo-n-victory-banner" hidden>
+          <div class="victory-banner__content"><div class="victory-medal" aria-hidden="true"><svg class="hi hi--lg"><use href="#hi-trophy" /></svg></div><div><h3>RSA déchiffré ! Badge débloqué : « Briseur de RSA (2032) »</h3><p>Tu as factorisé le module avec l'algorithme N et récupéré le message que la cryptographie ne pouvait plus protéger.</p></div></div>
+          <div class="victory-banner__actions"><button type="button" class="btn btn--primary" id="btn-algo-n-victory-roulette">Retourner à la roulette</button></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- MODALE INDICES -->
@@ -889,6 +957,7 @@
           <button type="button" class="hint-tab" data-hint-era="wannacry-2017" role="tab">2017 · WannaCry</button>
           <button type="button" class="hint-tab" data-hint-era="xz-2024" role="tab">2024 · XZ Utils</button>
           <button type="button" class="hint-tab" data-hint-era="deepwoond-2030" role="tab">2030 · DeepWoond</button>
+          <button type="button" class="hint-tab" data-hint-era="n-algorithm-2032" role="tab">2032 · Algorithme N</button>
         </div>
         <p class="modal-intro">
           Pour ne jamais rester bloqué, débloque les indices étape par étape.
@@ -921,7 +990,7 @@
       <div class="modal-body">
         <div class="rank-summary">
           <span class="rank-summary__title" id="modal-rank-title">Visiteur Temporel</span>
-          <span class="rank-summary__progress" id="modal-rank-progress">0 / 4 badge obtenu</span>
+          <span class="rank-summary__progress" id="modal-rank-progress">0 / 5 badge obtenu</span>
         </div>
         <div class="badges-grid" id="badges-container"></div>
       </div>
@@ -941,7 +1010,7 @@
           <svg class="hi" aria-hidden="true"><use href="#hi-flag" /></svg>
           Parcours vers Voyageur Confirmé
         </span>
-        <span class="journey-dock__status" id="journey-status-text">0 / 4 défi validé</span>
+        <span class="journey-dock__status" id="journey-status-text">0 / 5 défi validé</span>
       </div>
 
       <div class="journey-track-wrap">
@@ -951,7 +1020,7 @@
           role="progressbar"
           aria-label="Progression des défis"
           aria-valuemin="0"
-          aria-valuemax="4"
+          aria-valuemax="5"
           aria-valuenow="0"
           id="journey-progressbar"
         >

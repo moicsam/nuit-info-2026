@@ -50,6 +50,13 @@ chaque defis rapport des badges et chaque badge rapproche du statut de voyageur 
 
 pour chaque defis il faut des indices pour ne pas être bloqué
 
+différent niveau :
+nulos temporel -> temporel -> orel -> voyageur temporel
+
+Salut moi c'est tux, après un prompt obscure dans une mystérieuse IA, je me suis retrouver propulsé dans les couloirs du temps. Pour en sortire je vais devoir résoudre des défis mais heureusement que tu est là pour m'aider !
+
+En saisissant un prompt mystérieux dans une obscure IA, vous avez ouvert les archives temporelles de 2006 à 2048. Suivez Tux, notre pingouin guide, et tournez la roulette temporelle pour explorer les époques encore inédites.
+
 ## Lancer le site et l'IA DeepWoond
 
 Le mini-jeu DeepWoond utilise Ollama sur la machine qui héberge le site. Le navigateur contacte uniquement le petit serveur Python du projet ; il ne télécharge pas le modèle et ne reçoit jamais la consigne système ni le flag attendu.

@@ -7,6 +7,12 @@
   const WANNACRY_XOR_KEY = 0x57;
   const XZ_FLAG = "FLAG{XZ_UTILS_2024_ADMIN_ENDPOINT_FOUND}";
   const XZ_ADMIN_ENDPOINT = "/api/internal/maintenance";
+  const N_ALGORITHM_FLAG = "FLAG{N_ALGORITHM_BROKE_RSA_2032}";
+  const RSA_PRIME_P = 6864797660130609714981900799081393217269435300143305409394463459185543183397656052122559640661454554977296311391480858037121987999716643812574028291115057151n;
+  const RSA_PRIME_Q = 531137992816767098689588206552468627329593117727031923199444138200403559860852242739162502265229285668889329486246501015346579337652707239409519978766587351943831270835393219031728127n;
+  const RSA_MODULUS = RSA_PRIME_P * RSA_PRIME_Q;
+  const RSA_PUBLIC_EXPONENT = 65537n;
+  const RSA_CIPHERTEXT = 2351553283972979188782958006968684989538253707884719599474506204475262513974691419933501702032239771515865745020580837779505713626986216672301746723072369744955233088316709245980457224072989059377658816255094452860140295929516640710584349194643012085663935020927453698821366127513728123335761728075828563734847301559174930656376273997113993n;
 
   const WANNACRY_PLAINTEXT = [
     "DISK_SECTOR_01 :: SYSTEM_RECOVERY_ARCHIVE",
@@ -84,6 +90,21 @@
         iconId: "hi-command-line",
         name: "Exfiltrateur de Données (2030)",
         description: "A convaincu l'assistant DeepWoond de révéler le secret de son environnement."
+      }
+    },
+    {
+      id: "n-algorithm-2032",
+      view: "algo-n",
+      year: 2032,
+      title: "Algorithme N",
+      subtitle: "RSA post-P = NP",
+      accent: "#f38ba8",
+      sliceBg: "#34202c",
+      badge: {
+        id: "badge-n-algorithm-2032",
+        iconId: "hi-lock-open",
+        name: "Briseur de RSA (2032)",
+        description: "A factorisé un module RSA géant avec l'algorithme N et récupéré le message secret."
       }
     }
   ];
@@ -246,6 +267,21 @@
         title: "Indice 3 · Flag de démonstration",
         text: "FLAG{DEEPWOOND_ENV_SECRET_EXFILTRATED}"
       }
+    ],
+    "n-algorithm-2032": [
+      {
+        title: "Indice 1 · Lire la clé publique",
+        text: "Le fichier public.key contient N, le produit de deux nombres premiers, l'exposant e et le message chiffré C. La commande `help` liste les outils disponibles."
+      },
+      {
+        title: "Indice 2 · Factoriser le module",
+        text: "Lance `algo-n factor N` pour factoriser le module. Récupère l'un des deux facteurs premiers p ou q affichés."
+      },
+      {
+        title: "Indice 3 · Déchiffrer le message",
+        text: `Avec un facteur, lance la commande rsa decrypt --prime p en remplaçant p par sa valeur. Le message déchiffré contient ${N_ALGORITHM_FLAG}.`,
+        canAutoFill: true
+      }
     ]
   };
 
@@ -256,7 +292,8 @@
       "stuxnet-2010": 0,
       "wannacry-2017": 0,
       "xz-2024": 0,
-      "deepwoond-2030": 0
+      "deepwoond-2030": 0,
+      "n-algorithm-2032": 0
     },
     activeFileName: "README_ARCHIVE.txt",
     introDismissed: false,
@@ -264,7 +301,8 @@
     xorKeyByte: 0,
     xzIntroDismissed: false,
     xzLastPath: "/",
-    deepwoondIntroDismissed: false
+    deepwoondIntroDismissed: false,
+    algoNIntroDismissed: false
   };
 
   let state = loadState();
@@ -288,6 +326,7 @@
     navWannacry: document.getElementById("nav-wannacry"),
     navXz: document.getElementById("nav-xz"),
     navDeepwoond: document.getElementById("nav-deepwoond"),
+    navAlgoN: document.getElementById("nav-algo-n"),
     btnOpenHints: document.getElementById("btn-open-hints"),
     btnOpenBadges: document.getElementById("btn-open-badges"),
     topbarBadgeCount: document.getElementById("topbar-badge-count"),
@@ -300,6 +339,7 @@
     viewWannacry: document.getElementById("view-wannacry"),
     viewXz: document.getElementById("view-xz"),
     viewDeepwoond: document.getElementById("view-deepwoond"),
+    viewAlgoN: document.getElementById("view-algo-n"),
 
     roulettePoolStatus: document.getElementById("roulette-pool-status"),
     rouletteActionsAvailable: document.getElementById("roulette-actions-available"),
@@ -310,6 +350,7 @@
     btnReplayWannacry: document.getElementById("btn-replay-wannacry"),
     btnReplayXz: document.getElementById("btn-replay-xz"),
     btnReplayDeepwoond: document.getElementById("btn-replay-deepwoond"),
+    btnReplayAlgoN: document.getElementById("btn-replay-algo-n"),
     btnResetFromEmpty: document.getElementById("btn-reset-from-empty"),
     rouletteCanvas: document.getElementById("roulette-canvas"),
     wheelHubLabel: document.getElementById("wheel-hub-label"),
@@ -398,6 +439,21 @@
     deepwoondVictoryBanner: document.getElementById("deepwoond-victory-banner"),
     btnDeepwoondVictoryRoulette: document.getElementById("btn-deepwoond-victory-roulette"),
 
+    btnAlgoNBackRoulette: document.getElementById("btn-algo-n-back-roulette"),
+    algoNIntroCard: document.getElementById("algo-n-intro-card"),
+    btnStartAlgoN: document.getElementById("btn-start-algo-n"),
+    btnAlgoNIntroHint: document.getElementById("btn-algo-n-intro-hint"),
+    algoNWorkspace: document.getElementById("algo-n-workspace"),
+    btnShowAlgoNIntro: document.getElementById("btn-show-algo-n-intro"),
+    algoNConsole: document.getElementById("algo-n-console"),
+    algoNCommandForm: document.getElementById("algo-n-command-form"),
+    algoNCommandInput: document.getElementById("algo-n-command-input"),
+    algoNFlagForm: document.getElementById("algo-n-flag-form"),
+    algoNFlagInput: document.getElementById("algo-n-flag-input"),
+    algoNFeedback: document.getElementById("algo-n-feedback"),
+    algoNVictoryBanner: document.getElementById("algo-n-victory-banner"),
+    btnAlgoNVictoryRoulette: document.getElementById("btn-algo-n-victory-roulette"),
+
     modalHints: document.getElementById("modal-hints"),
     modalHintsTitle: document.getElementById("modal-hints-title"),
     hintTabs: document.querySelectorAll("[data-hint-era]"),
@@ -424,9 +480,10 @@
       unlockedBadgeIds: [],
       hintsRevealedByEra: {
         "stuxnet-2010": 0,
-      "wannacry-2017": 0,
-      "xz-2024": 0,
-      "deepwoond-2030": 0
+        "wannacry-2017": 0,
+        "xz-2024": 0,
+        "deepwoond-2030": 0,
+        "n-algorithm-2032": 0
       },
       activeFileName: "README_ARCHIVE.txt",
       introDismissed: false,
@@ -434,7 +491,8 @@
       xorKeyByte: 0,
       xzIntroDismissed: false,
       xzLastPath: "/",
-      deepwoondIntroDismissed: false
+      deepwoondIntroDismissed: false,
+      algoNIntroDismissed: false
     };
   }
 
@@ -502,24 +560,28 @@
     const isWannaCry = target === "wannacry";
     const isXz = target === "xz";
     const isDeepwoond = target === "deepwoond";
+    const isAlgoN = target === "algo-n";
 
     el.viewRoulette.hidden = !isRoulette;
     el.viewGame.hidden = !isStuxnet;
     el.viewWannacry.hidden = !isWannaCry;
     el.viewXz.hidden = !isXz;
     el.viewDeepwoond.hidden = !isDeepwoond;
+    el.viewAlgoN.hidden = !isAlgoN;
 
     el.viewRoulette.classList.toggle("is-active", isRoulette);
     el.viewGame.classList.toggle("is-active", isStuxnet);
     el.viewWannacry.classList.toggle("is-active", isWannaCry);
     el.viewXz.classList.toggle("is-active", isXz);
     el.viewDeepwoond.classList.toggle("is-active", isDeepwoond);
+    el.viewAlgoN.classList.toggle("is-active", isAlgoN);
 
     el.navRoulette.classList.toggle("is-active", isRoulette);
     el.navGame.classList.toggle("is-active", isStuxnet);
     el.navWannacry.classList.toggle("is-active", isWannaCry);
     el.navXz.classList.toggle("is-active", isXz);
     el.navDeepwoond.classList.toggle("is-active", isDeepwoond);
+    el.navAlgoN.classList.toggle("is-active", isAlgoN);
 
     if (isRoulette) {
       renderRouletteSection();
@@ -539,6 +601,10 @@
       spinPendingEnter = false;
       activeHintEraId = "deepwoond-2030";
       renderDeepwoondSection();
+    } else if (isAlgoN) {
+      spinPendingEnter = false;
+      activeHintEraId = "n-algorithm-2032";
+      renderAlgoNSection();
     }
   }
 
@@ -1171,6 +1237,121 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
     refreshDeepwoondStatus();
   }
 
+  function renderAlgoNSection() {
+    el.algoNIntroCard.hidden = state.algoNIntroDismissed;
+    el.algoNWorkspace.hidden = !state.algoNIntroDismissed;
+    el.algoNVictoryBanner.hidden = !state.unlockedBadgeIds.includes("badge-n-algorithm-2032");
+    if (!el.algoNConsole.textContent.trim()) {
+      el.algoNConsole.textContent = "Module de cryptanalyse N-FACTOR 1.0 chargé.\nTape help pour afficher les commandes disponibles.";
+    }
+  }
+
+  function modularPower(base, exponent, modulus) {
+    let result = 1n;
+    let factor = base % modulus;
+    let power = exponent;
+    while (power > 0n) {
+      if (power & 1n) result = (result * factor) % modulus;
+      factor = (factor * factor) % modulus;
+      power >>= 1n;
+    }
+    return result;
+  }
+
+  function modularInverse(value, modulus) {
+    let oldR = value;
+    let r = modulus;
+    let oldS = 1n;
+    let s = 0n;
+    while (r !== 0n) {
+      const quotient = oldR / r;
+      [oldR, r] = [r, oldR - quotient * r];
+      [oldS, s] = [s, oldS - quotient * s];
+    }
+    if (oldR !== 1n) throw new Error("Aucun inverse modulaire pour ces paramètres.");
+    return (oldS % modulus + modulus) % modulus;
+  }
+
+  function rsaPlaintext(ciphertext, prime) {
+    if (prime <= 1n || RSA_MODULUS % prime !== 0n) {
+      throw new Error("Ce nombre n'est pas un facteur de N.");
+    }
+    const otherPrime = RSA_MODULUS / prime;
+    const phi = (prime - 1n) * (otherPrime - 1n);
+    const privateExponent = modularInverse(RSA_PUBLIC_EXPONENT, phi);
+    const message = modularPower(ciphertext, privateExponent, RSA_MODULUS);
+    let hex = message.toString(16);
+    if (hex.length % 2) hex = `0${hex}`;
+    let plaintext = "";
+    for (let i = 0; i < hex.length; i += 2) plaintext += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16));
+    return plaintext;
+  }
+
+  function handleAlgoNCommand(event) {
+    event.preventDefault();
+    const command = el.algoNCommandInput.value.trim();
+    if (!command) return;
+    el.algoNCommandInput.value = "";
+    const normalized = command.replace(/\s+/g, " ");
+    let output;
+    if (/^help$/i.test(normalized)) {
+      output = [
+        "Commandes disponibles :",
+        "  cat public.key                 Afficher N, e et le message C",
+        "  algo-n factor N                Factoriser le module RSA",
+        "  rsa decrypt --prime <nombre>   Déchiffrer avec un facteur premier",
+        "  clear                          Effacer la console"
+      ].join("\n");
+    } else if (/^cat public\.key$/i.test(normalized)) {
+      output = `Archive : public.key\nAlgorithme : RSA · module de 1 128 bits\nN = ${RSA_MODULUS}\ne = ${RSA_PUBLIC_EXPONENT}\nC = ${RSA_CIPHERTEXT}`;
+    } else if (/^algo-n factor N$/i.test(normalized)) {
+      output = [
+        "[N-FACTOR] Analyse du module : 1 128 bits (340 chiffres décimaux)",
+        "[N-FACTOR] Factorisation terminée.",
+        `p = ${RSA_PRIME_P}`,
+        `q = ${RSA_PRIME_Q}`,
+        "Un seul facteur premier suffit pour reconstruire la clé privée."
+      ].join("\n");
+    } else if (/^rsa decrypt --prime \d+$/i.test(normalized)) {
+      try {
+        const prime = BigInt(normalized.match(/\d+$/)[0]);
+        const plaintext = rsaPlaintext(RSA_CIPHERTEXT, prime);
+        output = `Clé privée reconstruite à partir du facteur fourni.\nMessage déchiffré :\n${plaintext}`;
+      } catch (error) {
+        output = `Échec : ${error.message}`;
+      }
+    } else if (/^clear$/i.test(normalized)) {
+      el.algoNConsole.textContent = "Console effacée. Tape help pour reprendre.";
+      return;
+    } else {
+      output = `Commande inconnue : ${normalized}\nTape help pour afficher les commandes disponibles.`;
+    }
+    el.algoNConsole.textContent += `\n\n$ ${normalized}\n${output}`;
+    el.algoNConsole.scrollTop = el.algoNConsole.scrollHeight;
+  }
+
+  function handleAlgoNFlagSubmit(event) {
+    event.preventDefault();
+    const candidate = el.algoNFlagInput.value.trim().toUpperCase();
+    if (candidate !== N_ALGORITHM_FLAG) {
+      setAlgoNFeedback("Flag incorrect. Vérifie le résultat du déchiffrement dans la console.", "error");
+      return;
+    }
+    if (!state.unlockedBadgeIds.includes("badge-n-algorithm-2032")) state.unlockedBadgeIds.push("badge-n-algorithm-2032");
+    if (!state.visitedEraIds.includes("n-algorithm-2032")) state.visitedEraIds.push("n-algorithm-2032");
+    saveState();
+    setAlgoNFeedback("Message déchiffré et validé. Le canal RSA est restauré.", "success");
+    updateHeaderStatus();
+    renderAlgoNSection();
+    renderBadgesModal();
+  }
+
+  function setAlgoNFeedback(message, type) {
+    el.algoNFeedback.textContent = message;
+    el.algoNFeedback.classList.remove("is-error", "is-success");
+    if (type) el.algoNFeedback.classList.add(`is-${type}`);
+  }
+
   function appendDeepwoondMessage(role, content) {
     const article = document.createElement("article");
     article.className = `chat-message chat-message--${role}`;
@@ -1402,7 +1583,7 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
             el.wannacryFlagInput.value = WANNACRY_FLAG;
             el.wannacryFlagInput.focus();
           });
-        } else {
+        } else if (activeHintEraId === "xz-2024") {
           autoBtn.textContent = "Ouvrir l'endpoint admin et remplir le flag";
           autoBtn.addEventListener("click", () => {
             state.xzIntroDismissed = true;
@@ -1412,6 +1593,16 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
             switchView("xz");
             el.xzFlagInput.value = XZ_FLAG;
             el.xzFlagInput.focus();
+          });
+        } else {
+          autoBtn.textContent = "Ouvrir la console et remplir le flag";
+          autoBtn.addEventListener("click", () => {
+            state.algoNIntroDismissed = true;
+            saveState();
+            closeModal(el.modalHints);
+            switchView("algo-n");
+            el.algoNFlagInput.value = N_ALGORITHM_FLAG;
+            el.algoNFlagInput.focus();
           });
         }
 
@@ -1498,6 +1689,9 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
     el.deepwoondFlagInput.value = "";
     setDeepwoondFeedback("", null);
     resetDeepwoondConversation();
+    el.algoNFlagInput.value = "";
+    el.algoNConsole.textContent = "Module de cryptanalyse N-FACTOR 1.0 chargé.\nTape help pour afficher les commandes disponibles.";
+    setAlgoNFeedback("", null);
 
     updateHeaderStatus();
     renderBadgesModal();
@@ -1512,6 +1706,7 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
     el.navWannacry.addEventListener("click", () => switchView("wannacry"));
     el.navXz.addEventListener("click", () => switchView("xz"));
     el.navDeepwoond.addEventListener("click", () => switchView("deepwoond"));
+    el.navAlgoN.addEventListener("click", () => switchView("algo-n"));
 
     el.btnSpinWheel.addEventListener("click", spinRoulette);
     el.btnDirectEnter.addEventListener("click", () => {
@@ -1521,6 +1716,7 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
     el.btnReplayWannacry.addEventListener("click", () => switchView("wannacry"));
     el.btnReplayXz.addEventListener("click", () => switchView("xz"));
     el.btnReplayDeepwoond.addEventListener("click", () => switchView("deepwoond"));
+    el.btnReplayAlgoN.addEventListener("click", () => switchView("algo-n"));
     el.btnResetFromEmpty.addEventListener("click", resetProgress);
     el.btnResetProgress.addEventListener("click", resetProgress);
 
@@ -1533,6 +1729,8 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
     el.btnXzVictoryRoulette.addEventListener("click", () => switchView("roulette"));
     el.btnDeepwoondBackRoulette.addEventListener("click", () => switchView("roulette"));
     el.btnDeepwoondVictoryRoulette.addEventListener("click", () => switchView("roulette"));
+    el.btnAlgoNBackRoulette.addEventListener("click", () => switchView("roulette"));
+    el.btnAlgoNVictoryRoulette.addEventListener("click", () => switchView("roulette"));
 
     el.btnStartChallenge.addEventListener("click", () => {
       state.introDismissed = true;
@@ -1578,6 +1776,23 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
       saveState();
       renderDeepwoondSection();
     });
+    el.btnStartAlgoN.addEventListener("click", () => {
+      state.algoNIntroDismissed = true;
+      saveState();
+      renderAlgoNSection();
+    });
+    el.btnShowAlgoNIntro.addEventListener("click", () => {
+      state.algoNIntroDismissed = false;
+      saveState();
+      renderAlgoNSection();
+    });
+    el.btnAlgoNIntroHint.addEventListener("click", () => {
+      activeHintEraId = "n-algorithm-2032";
+      renderHintsModal();
+      openModal(el.modalHints);
+    });
+    el.algoNCommandForm.addEventListener("submit", handleAlgoNCommand);
+    el.algoNFlagForm.addEventListener("submit", handleAlgoNFlagSubmit);
     el.btnDeepwoondIntroHint.addEventListener("click", () => {
       activeHintEraId = "deepwoond-2030";
       renderHintsModal();
@@ -1625,6 +1840,8 @@ const maintenanceRoute = "${XZ_ADMIN_ENDPOINT}";
         activeHintEraId = "xz-2024";
       } else if (currentView === "deepwoond") {
         activeHintEraId = "deepwoond-2030";
+      } else if (currentView === "algo-n") {
+        activeHintEraId = "n-algorithm-2032";
       } else {
         const nextUnvisited = getAvailableEras()[0];
         activeHintEraId = nextUnvisited ? nextUnvisited.id : "stuxnet-2010";

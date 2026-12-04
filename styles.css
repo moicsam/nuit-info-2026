@@ -1583,7 +1583,8 @@ h1 {
   .ide-grid,
   .crypto-grid,
   .web-grid,
-  .deepwoond-grid {
+  .deepwoond-grid,
+  .algo-n-grid {
     grid-template-columns: 1fr;
   }
 
@@ -1595,6 +1596,113 @@ h1 {
   .tux-avatar {
     width: 115px;
     height: 120px;
+  }
+}
+
+.era-chip--rose {
+  background: rgba(243, 139, 168, 0.13);
+  color: var(--ctp-red);
+  border-color: rgba(243, 139, 168, 0.36);
+}
+
+.algo-n-grid {
+  display: grid;
+  grid-template-columns: minmax(250px, 0.8fr) minmax(0, 1.5fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.algo-n-brief {
+  margin: 0 0 12px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.algo-n-metadata {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.algo-n-metadata > div {
+  padding: 9px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--ctp-mantle);
+}
+
+.algo-n-metadata dt {
+  margin-bottom: 3px;
+  color: var(--text-muted);
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.algo-n-metadata dd {
+  margin: 0;
+  color: var(--ctp-text);
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+}
+
+.algo-n-console-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background: var(--ctp-mantle);
+}
+
+.algo-n-console {
+  min-height: 270px;
+  max-height: 520px;
+  overflow: auto;
+  margin: 0;
+  padding: 14px;
+  color: var(--ctp-green);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.algo-n-command-form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--ctp-surface0);
+  color: var(--ctp-green);
+  font-family: var(--font-mono);
+}
+
+.algo-n-command-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--ctp-base);
+  color: var(--ctp-text);
+  font: inherit;
+}
+
+@media (max-width: 920px) {
+  .algo-n-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .algo-n-command-form {
+    flex-wrap: wrap;
+  }
+
+  .algo-n-command-form input {
+    flex-basis: calc(100% - 28px);
   }
 }
 
